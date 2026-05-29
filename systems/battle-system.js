@@ -58,14 +58,25 @@ export class BattleSystem {
     
     this.state.selectedCard = null;
     
+    const result = {
+      playerDamage: opponentDamage,
+      opponentDamage: playerDamage,
+      victory: false,
+      defeat: false
+    };
+    
     setTimeout(() => {
       if (this.state.opponentHealth <= 0) {
-        this.winBattle(onComplete);
+        this.winBattle((victoryResult) => {
+          onComplete({ ...result, ...victoryResult });
+        });
       } else if (this.state.playerHealth <= 0) {
-        this.loseBattle(onComplete);
+        this.loseBattle((defeatResult) => {
+          onComplete({ ...result, ...defeatResult });
+        });
       } else {
         this.state.opponentCard = null;
-        onComplete();
+        onComplete(result);
       }
     }, 1500);
   }
@@ -75,7 +86,7 @@ export class BattleSystem {
     this.state.currentRound++;
     this.state.addLog('Victory!');
     setTimeout(() => {
-      onComplete();
+      onComplete({ victory: true });
     }, 2000);
   }
   
@@ -83,7 +94,7 @@ export class BattleSystem {
     this.state.addLog('Defeated!');
     setTimeout(() => {
       this.state.screen = 'gameover';
-      onComplete();
+      onComplete({ defeat: true });
     }, 2000);
   }
   

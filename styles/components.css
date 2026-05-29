@@ -84,3 +84,27 @@ button:disabled {
   margin-top: var(--space-lg);
   width: 100%;
 }
+
+/* Floating Numbers */
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -90px);
+  }
+}
+
+.floating-number {
+  position: fixed;
+  font-size: 24px;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 1000;
+  animation: floatUp 800ms ease-out forwards;
+}
