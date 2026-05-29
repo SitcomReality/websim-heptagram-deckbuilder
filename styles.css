@@ -1,0 +1,254 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Space Mono', monospace;
+  background: #0a0a0a;
+  color: #fff;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: 'Space Mono', monospace;
+  background: #1a1a1a;
+  color: #fff;
+  border: 1px solid #333;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  touch-action: manipulation;
+}
+
+button:active {
+  transform: scale(0.95);
+  background: #2a2a2a;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.menu-screen {
+  justify-content: center;
+  gap: 12px;
+}
+
+.menu-screen h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #333;
+  margin-bottom: 12px;
+}
+
+.stats {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.health {
+  color: #ff4444;
+}
+
+.gold {
+  color: #ffd700;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  flex: 1;
+  align-content: start;
+}
+
+.card {
+  background: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.card:active {
+  transform: translateY(-4px);
+  border-color: #666;
+}
+
+.card.selected {
+  border-color: #fff;
+  background: #2a2a2a;
+}
+
+.card-type {
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.card-name {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.card-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.card-power {
+  font-weight: bold;
+  color: #fff;
+}
+
+.battle-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.opponent-area, .player-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opponent-area {
+  align-items: flex-start;
+}
+
+.player-area {
+  align-items: flex-end;
+}
+
+.combatant {
+  background: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 200px;
+}
+
+.combatant-name {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.combatant-health {
+  color: #ff4444;
+  font-size: 12px;
+}
+
+.battle-log {
+  background: #0f0f0f;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 11px;
+  max-height: 100px;
+  overflow-y: auto;
+  line-height: 1.4;
+}
+
+.battle-log div {
+  margin-bottom: 4px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #333;
+}
+
+.action-buttons button {
+  flex: 1;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  background: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 400px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal h2 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.modal button {
+  margin-top: 16px;
+  width: 100%;
+}
+
+#diagram-canvas {
+  width: 100%;
+  height: auto;
+  max-width: 400px;
+  display: block;
+  margin: 0 auto;
+}
+
+.type-pyro { color: #ff4444; }
+.type-hydro { color: #4444ff; }
+.type-geo { color: #8b4513; }
+.type-aero { color: #87ceeb; }
+.type-lumo { color: #ffd700; }
+.type-umbra { color: #9370db; }
+.type-void { color: #808080; }
+</css>
