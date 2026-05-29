@@ -45,7 +45,7 @@ class Game {
     if (this.shopSystem.buyCard(card, index)) {
       // Emit particle effect for purchase
       const rect = document.querySelector(`[data-card-index="${index}"]`).getBoundingClientRect();
-      this.particles.emit(card.type, rect.left + rect.width / 2, rect.top + rect.height / 2, 20);
+      this.particles.emitBurst(card.type, rect.left + rect.width / 2, rect.top + rect.height / 2, 25);
     }
     this.render();
   }
@@ -61,6 +61,22 @@ class Game {
   }
   
   playCard() {
+    // Emit particles when card is played
+    const selectedCard = this.state.selectedCard;
+    if (selectedCard) {
+      const cardElements = document.querySelectorAll('[data-context="hand"]');
+      const selectedIndex = this.state.playerDeck.indexOf(selectedCard);
+      if (cardElements[selectedIndex]) {
+        const rect = cardElements[selectedIndex].getBoundingClientRect();
+        this.particles.emitBurst(
+          selectedCard.type,
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+          30
+        );
+      }
+    }
+    
     this.battleSystem.playCard(() => {
       if (this.state.screen === 'battle') {
         this.render();

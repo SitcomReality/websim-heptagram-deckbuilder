@@ -1,3 +1,13 @@
+import {
+  EmberParticle,
+  DropletParticle,
+  DustParticle,
+  WispParticle,
+  RayParticle,
+  SmokeParticle,
+  FragmentParticle
+} from './particle-types.js';
+
 export class ParticleSystem {
   constructor() {
     this.particles = [];
@@ -71,9 +81,42 @@ export class ParticleSystem {
     }
   }
   
-  createParticle(type, x, y) {
-    // Base particle class
-    return new Particle(type, x, y);
+  createParticle(type, x, y, config = {}) {
+    // Import specialized particles
+    const ParticleTypes = {
+      0: EmberParticle,
+      1: DropletParticle,
+      2: DustParticle,
+      3: WispParticle,
+      4: RayParticle,
+      5: SmokeParticle,
+      6: FragmentParticle
+    };
+    
+    const ParticleClass = ParticleTypes[type] || Particle;
+    
+    if (type === 4) {
+      // Rays need special handling for radial burst
+      return new ParticleClass(x, y, config.index || 0, config.total || 24);
+    } else if (type === 6) {
+      // Fragments need target position
+      return new ParticleClass(x, y, config.targetX || x, config.targetY || y);
+    }
+    
+    return new ParticleClass(x, y);
+  }
+  
+  emitBurst(type, x, y, count = 20, config = {}) {
+    if (type === 4) {
+      // Lumomancy rays - synchronized radial burst
+      for (let i = 0; i < count; i++) {
+        this.particles.push(this.createParticle(type, x, y, { index: i, total: count }));
+      }
+    } else {
+      for (let i = 0; i < count; i++) {
+        this.particles.push(this.createParticle(type, x, y, config));
+      }
+    }
   }
   
   clear() {
