@@ -1,0 +1,165 @@
+/* Screen Transitions */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg);
+  overflow-y: auto;
+  animation: screenEnter var(--duration-slow) var(--ease-out);
+}
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-screen {
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.menu-screen h1 {
+  margin-bottom: var(--space-xl);
+  text-align: center;
+}
+
+.menu-screen button {
+  min-width: 240px;
+}
+
+/* Game Header */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border-inactive);
+  margin-bottom: var(--space-md);
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-lg);
+  font-size: 14px;
+}
+
+.health {
+  color: var(--accent-red);
+  font-weight: 700;
+}
+
+.gold {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+/* Battle Area */
+.battle-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.opponent-area,
+.player-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.opponent-area {
+  align-items: flex-start;
+}
+
+.player-area {
+  align-items: flex-end;
+}
+
+.combatant {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-inactive);
+  border-radius: 8px;
+  padding: var(--space-md);
+  min-width: 200px;
+}
+
+.combatant-name {
+  font-size: 14px;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.combatant-health {
+  color: var(--accent-red);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Battle Log */
+.battle-log {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-inactive);
+  border-radius: 4px;
+  padding: var(--space-sm);
+  font-size: 11px;
+  max-height: 100px;
+  overflow-y: auto;
+  line-height: 1.4;
+}
+
+.battle-log div {
+  margin-bottom: var(--space-xs);
+  opacity: 0;
+  animation: logEntry var(--duration-normal) var(--ease-out) forwards;
+}
+
+@keyframes logEntry {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-inactive);
+}
+
+.action-buttons button {
+  flex: 1;
+}
+
+/* Diagram */
+#diagram-canvas {
+  width: 100%;
+  height: auto;
+  max-width: 400px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
