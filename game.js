@@ -247,7 +247,7 @@ class Game {
     }
     
     return `
-      <div class="card ${isSelected ? 'selected' : ''}" ${onclick}>
+      <div class="card ${typeClass} ${isSelected ? 'selected' : ''}" ${onclick}>
         <div class="card-type ${typeClass}">${MAGIC_TYPES[card.type].name}</div>
         <div class="card-name">${card.name}</div>
         <div class="card-stats">
